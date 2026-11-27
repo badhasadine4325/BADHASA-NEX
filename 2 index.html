@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050a07">
+<title>BADHASA NEX</title>
+<style>
+:root{--bg:#050907;--panel:#101a14;--panel2:#14251a;--line:#244631;--green:#39ff14;--mint:#a9ff8d;--white:#f4fff6;--muted:#a8b8ad;--pink:#ff3f79}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.top{position:sticky;top:0;z-index:20;background:rgba(5,9,7,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#c9ff27,#19ed31);color:#071007;display:grid;place-items:center;font-size:22px}
+.brand em{font-style:normal;color:var(--green)}.topright{display:flex;align-items:center;gap:8px}.points{font-size:12px;color:var(--mint);border:1px solid var(--line);border-radius:20px;padding:7px 10px}
+.lang{background:var(--panel);color:var(--white);border:1px solid var(--line);border-radius:10px;padding:7px}
+main{max-width:760px;margin:0 auto;padding:14px 14px 90px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:8px 0 13px;scrollbar-width:none}.tabs button{white-space:nowrap;background:var(--panel);color:var(--muted);padding:10px 14px;border-radius:22px;border:1px solid transparent;font-weight:700}.tabs button.active{background:#142a1a;color:var(--green);border-color:#28583a}
+.page{display:none}.page.active{display:block}
+.hero{border:1px solid var(--line);border-radius:24px;background:radial-gradient(circle at 50% 20%,#15391d,#0a140d 65%);padding:25px 20px;text-align:center;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.hero .lion{font-size:64px;filter:drop-shadow(0 0 18px #43ff3b55)}.eyebrow{color:var(--green);font-weight:900;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(30px,7vw,48px);margin:0;line-height:1.05}.hero p{color:var(--muted);line-height:1.6;margin:0;max-width:520px}
+.btn{background:var(--green);color:#071007;font-weight:900;padding:12px 18px;border-radius:14px}.btn.secondary{background:#17271c;color:var(--white);border:1px solid var(--line)}.btn.small{padding:9px 13px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:15px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:22px;color:var(--green)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px}.sectionhead h2{margin:0;font-size:21px}.tag{font-size:12px;color:var(--mint);background:#14281a;padding:6px 10px;border-radius:18px}
+.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.gamecard{background:linear-gradient(145deg,#122218,#09110c);border:1px solid var(--line);border-radius:19px;padding:16px;min-height:160px;display:flex;flex-direction:column;gap:9px}.gamecard .emoji{font-size:31px}.gamecard h3{margin:0;font-size:18px}.gamecard p{margin:0;color:var(--muted);font-size:13px;line-height:1.45;flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:12px 0}.muted{color:var(--muted)}.result{padding:12px;border-radius:12px;background:#08110b;border:1px solid var(--line);margin:12px 0;min-height:45px}
+.bigTap{width:190px;height:190px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 35% 30%,#a8ff6b,#1bea20 55%,#07821b);box-shadow:0 0 0 10px #39ff1420,0 0 40px #39ff1440;color:#061006;font-size:32px;font-weight:1000;display:block;touch-action:manipulation}.bigTap:active{transform:scale(.96)}
+.wheelwrap{display:grid;place-items:center;margin:15px auto;position:relative;width:min(78vw,310px);aspect-ratio:1}.wheel{width:100%;height:100%;border-radius:50%;border:8px solid #d5f5d2;box-shadow:0 0 0 5px #1c542b,0 0 30px #39ff1440;background:conic-gradient(#39ff14 0deg 45deg,#163d24 45deg 90deg,#b8ff69 90deg 135deg,#163d24 135deg 180deg,#39ff14 180deg 225deg,#163d24 225deg 270deg,#b8ff69 270deg 315deg,#163d24 315deg 360deg);transition:transform 4s cubic-bezier(.12,.72,.1,1);position:relative}
+.wheel:after{content:"SPIN";position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:1000;color:#071007;text-shadow:0 1px #fff}
+.pointer{position:absolute;top:-6px;z-index:2;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:30px solid #fff;filter:drop-shadow(0 2px 4px #000)}
+.centerwheel{position:absolute;z-index:3;width:54px;height:54px;border-radius:50%;background:#061007;border:4px solid #d9ffd3;color:var(--green);display:grid;place-items:center;font-weight:900}
+.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.memorycard{aspect-ratio:1;background:#183321;border:1px solid #356b43;border-radius:12px;color:var(--white);font-size:26px;font-weight:800}.memorycard.open,.memorycard.done{background:#d7ffcf;color:#071007}
+.feed{display:grid;gap:14px}.videoCard{height:min(66vh,620px);min-height:410px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(155deg,#122d1a,#050806 60%,#243d24);border:1px solid var(--line);display:flex;align-items:end}.videoArt{position:absolute;inset:0;display:grid;place-items:center;font-size:100px;opacity:.8;background:radial-gradient(circle at 50% 35%,#28623966,transparent 45%)}.videoInfo{position:relative;z-index:2;padding:20px 76px 22px 18px;background:linear-gradient(transparent,#020503e8);width:100%}.videoInfo h3{margin:0 0 7px}.videoInfo p{margin:0;color:#d1ddd3;font-size:14px}.actions{position:absolute;right:12px;bottom:25px;z-index:3;display:grid;gap:16px;text-align:center}.actions button{background:#07120dcc;color:white;border:1px solid #ffffff33;border-radius:50%;width:48px;height:48px;font-size:21px}.actions small{display:block;font-size:11px}
+.authrow{display:flex;gap:8px;flex-wrap:wrap}.field{width:100%;background:#07110a;color:white;border:1px solid var(--line);padding:12px;border-radius:12px;margin:6px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(5,9,7,.97);border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));}
+.bottominner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.bottom button{background:transparent;color:var(--muted);padding:6px 2px;font-size:11px}.bottom button b{display:block;font-size:20px;margin-bottom:2px}.bottom button.active{color:var(--green)}
+.hidden{display:none!important}
+@media(min-width:650px){main{padding-top:22px}.hero{text-align:left;align-items:flex-start;padding:38px}.gamegrid{grid-template-columns:repeat(4,1fr)}.bottom{display:none}.tabs{position:sticky;top:58px;background:var(--bg);z-index:10}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><span class="logo">♛</span><span>BADHASA <em>NEX</em></span></div>
+ <div class="topright"><span class="points">⭐ <b id="topPoints">0</b> demo</span><select class="lang" id="lang"><option value="om">Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select></div>
+</header>
+<main>
+<nav class="tabs" id="tabs">
+ <button class="active" data-page="home">Home</button><button data-page="feed">For You</button><button data-page="games">Games</button><button data-page="chat">Chat</button><button data-page="wallet">Wallet</button><button data-page="profile">Profile</button>
+</nav>
+
+<section class="page active" id="home">
+ <div class="hero"><div class="lion">🦁</div><div class="eyebrow">PLAY • LEARN • CONNECT</div><h1>BADHASA <span style="color:var(--green)">NEX</span></h1><p>Tap Tap, Spin, Win Challenge fi Memory Match taphadhu. Akkasumas viidiyoo gabaabaa fakkeenyaaf ilaali.</p><button class="btn" onclick="go('games')">Tapha jalqabi →</button></div>
+ <div class="stats"><div class="stat"><small>Demo points</small><strong id="statPoints">0</strong></div><div class="stat"><small>Tapoota</small><strong id="statTaps">0</strong></div><div class="stat"><small>Taphoota</small><strong id="statGames">0</strong></div></div>
+ <div class="sectionhead"><h2>Taphoota kee</h2><span class="tag">Practice mode</span></div>
+ <div class="gamegrid">
+  <article class="gamecard"><div class="emoji">👆</div><h3>Tap Tap</h3><p>Button tuqi; demo points argadhu.</p><button class="btn" onclick="go('tap')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🎡</div><h3>Spin</h3><p>Wheel naannessi; bu'aa tasaa argadhu.</p><button class="btn" onclick="go('spin')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🏆</div><h3>Win Challenge</h3><p>Yeroo sekondii 10 keessatti tap godhi.</p><button class="btn" onclick="go('win')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🧠</div><h3>Memory Match</h3><p>Suuraa wal fakkaatan lama barbaadi.</p><button class="btn" onclick="go('memory')">Play →</button></article>
+ </div>
+</section>
+
+<section class="page" id="feed">
+ <div class="sectionhead"><h2>For You</h2><span class="tag">Short video demo</span></div>
+ <div class="feed">
+  <article class="videoCard"><div class="videoArt">🦁</div><div class="videoInfo"><h3>@badhasa_nex</h3><p>Play • Learn • Connect. Gara fuulduraatti viidiyoo kee asitti maxxansuu dandeessa.</p></div><div class="actions"><div><button onclick="like(this)">♥</button><small>Like</small></div><div><button onclick="shareDemo()">↗</button><small>Share</small></div><div><button onclick="go('profile')">☺</button><small>Profile</small></div></div></article>
+  <article class="videoCard"><div class="videoArt">🎮</div><div class="videoInfo"><h3>Taphoota BADHASA NEX</h3><p>Taphoota shaakala bilisaa taphadhu. Points kun demo qofa.</p></div><div class="actions"><div><button onclick="like(this)">♥</button><small>Like</small></div><div><button onclick="shareDemo()">↗</button><small>Share</small></div><div><button onclick="go('games')">🎮</button><small>Games</small></div></div></article>
+ </div>
+ <p class="notice">Kun fakkeenya feed dha. Viidiyoo dhugaa upload gochuu fi namoota biroo waliin feed qooduun backend/server barbaada.</p>
+</section>
+
+<section class="page" id="games">
+ <div class="sectionhead"><h2>Games</h2><span class="tag">Demo points only</span></div>
+ <div class="gamegrid">
+  <article class="gamecard"><div class="emoji">👆</div><h3>Tap Tap</h3><p>Tuqi; yeroo hunda +1 demo point.</p><button class="btn" onclick="go('tap')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🎡</div><h3>Spin</h3><p>Wheel naannessi; 100 hanga 3000 demo points.</p><button class="btn" onclick="go('spin')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🏆</div><h3>Win Challenge</h3><p>Sekondii 10 keessatti tap baay'isi.</p><button class="btn" onclick="go('win')">Play →</button></article>
+  <article class="gamecard"><div class="emoji">🧠</div><h3>Memory Match</h3><p>Pairwwan afur walitti qabi.</p><button class="btn" onclick="go('memory')">Play →</button></article>
+ </div>
+</section>
+
+<section class="page" id="tap">
+ <div class="panel" style="text-align:center"><span class="tag">Practice game</span><h2>👆 Tap Tap</h2><p class="muted">Button guddaa tuqi; yeroo tokkoof +1 demo point.</p><div class="stat"><small>Demo points</small><strong id="tapScore">0</strong></div><button class="bigTap" id="tapButton">TAP!</button><p id="tapMsg" class="muted">Jalqabuuf tuqi.</p><button class="btn secondary small" onclick="go('games')">Taphoota biraa</button></div>
+</section>
+
+<section class="page" id="spin">
+ <div class="panel" style="text-align:center"><span class="tag">Demo game • qarshii miti</span><h2>🎡 Spin Wheel</h2><p class="muted">Wheel naannessi; bu'aan demo points qofa.</p><div class="wheelwrap"><div class="pointer"></div><div class="wheel" id="wheel"></div><div class="centerwheel">NEX</div></div><button class="btn" id="spinButton">SPIN NOW</button><div class="result" id="spinResult">Qophaa'aa. Spin tuqi!</div><button class="btn secondary small" id="spinAgain">Restart</button></div>
+</section>
+
+<section class="page" id="win">
+ <div class="panel" style="text-align:center"><span class="tag">10-second challenge</span><h2>🏆 Win Challenge</h2><p class="muted">Yeroo 10 sekondii keessatti button hamma dandeessu tuqi.</p><div class="stats"><div class="stat"><small>Yeroo</small><strong id="winTime">10</strong></div><div class="stat"><small>Tap</small><strong id="winTaps">0</strong></div><div class="stat"><small>Points</small><strong id="winPoints">0</strong></div></div><button class="btn" id="winStart">Start</button><button class="bigTap" id="winTap" disabled>GO!</button><div class="result" id="winResult">Start tuqi.</div></div>
+</section>
+
+<section class="page" id="memory">
+ <div class="panel"><span class="tag">Memory game</span><h2>🧠 Memory Match</h2><p class="muted">Kaardii lama tuqi; suuraan wal fakkaate yoo ta'e pair tokko argatta.</p><div class="stats"><div class="stat"><small>Pair</small><strong id="pairs">0/4</strong></div><div class="stat"><small>Moves</small><strong id="moves">0</strong></div><div class="stat"><small>Points</small><strong id="memoryPoints">0</strong></div></div><div class="memorygrid" id="memoryGrid"></div><div class="result" id="memoryResult">Kaardii jalqabi.</div><button class="btn secondary small" id="memoryRestart">Restart</button></div>
+</section>
+
+<section class="page" id="chat">
+ <div class="panel"><h2>💬 Chat</h2><p class="muted">Kun chat fakkeenya bilbila kana irratti qofa kuufama; namoota biraa hin geessu.</p><div id="chatLog" class="result">BADHASA NEX: Baga nagaan dhuftan!</div><input class="field" id="chatInput" placeholder="Ergaa kee barreessi..."><button class="btn" id="sendChat">Send</button></div>
+</section>
+
+<section class="page" id="wallet">
+ <div class="panel"><h2>⭐ Wallet</h2><p class="muted">Demo wallet</p><div class="stat"><small>Demo points kee</small><strong id="walletPoints">0</strong></div><p class="notice">Points kun tapha shaakalaaf qofa. Qarshii miti; hin gurguraman, hin jijjiiraman, hin baafaman. Kaffaltii ykn withdrawal hin jiru.</p></div>
+</section>
+
+<section class="page" id="profile">
+ <div class="panel"><h2>👤 Profile</h2><div id="profileStatus" class="muted">Guest profile</div><input class="field" id="username" placeholder="Username"><input class="field" id="demoCode" type="password" placeholder="Demo code (local only)"><div class="authrow"><button class="btn" id="signup">Sign up</button><button class="btn secondary" id="login">Login</button><button class="btn secondary" id="logout">Logout</button></div><div class="result" id="authMsg">Account demo kana browser kana irratti qofa.</div><p class="notice">Kun login demo dha; password/code dhugaa ykn odeeffannoo dhuunfaa hin galchin. Account server irratti hin kuufamu.</p></div>
+</section>
+</main>
+<footer class="bottom"><div class="bottominner">
+ <button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="feed"><b>▶</b>For You</button><button data-page="games"><b>🎮</b>Games</button><button data-page="chat"><b>✉</b>Chat</button><button data-page="profile"><b>☺</b>Profile</button>
+</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='badhasa_nex_demo_v3';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"points":0,"taps":0,"games":0,"user":""}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));updateUI()}
+function addPoints(n){state.points+=n;save()}
+function updateUI(){['topPoints','statPoints','tapScore','walletPoints'].forEach(id=>$(id).textContent=state.points);$('statTaps').textContent=state.taps;$('statGames').textContent=state.games}
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+$('tapButton').addEventListener('click',()=>{addPoints(1);state.taps++;save();$('tapMsg').textContent='+1 demo point argatte!'});
+let spinning=false,rotation=0;
+const prizes=[100,250,500,750,1000,1500,2000,3000];
+$('spinButton').addEventListener('click',()=>{if(spinning)return;spinning=true;$('spinButton').disabled=true;$('spinResult').textContent='Wheel naanna’aa jira...';const index=Math.floor(Math.random()*prizes.length);const segment=360/prizes.length;const target=rotation+360*5+(360-index*segment-segment/2);rotation=target;$('wheel').style.transform=`rotate(${target}deg)`;setTimeout(()=>{const prize=prizes[index];addPoints(prize);state.games++;save();$('spinResult').textContent=`Baga gammaddan! ${prize.toLocaleString()} demo points argatte.`;$('spinButton').disabled=false;spinning=false;},4100)});
+$('spinAgain').addEventListener('click',()=>{if(spinning)return;$('spinResult').textContent='Qophaa\'aa. Spin tuqi!';$('spinButton').disabled=false;});
+let winTimer=null,remaining=10,winCount=0;
+function endWin(){clearInterval(winTimer);winTimer=null;$('winTap').disabled=true;const pts=Math.min(winCount,20);if(pts>0){addPoints(pts);state.games++;save()}$('winPoints').textContent=pts;$('winResult').textContent=`Xumurame! ${winCount} tap, ${pts} demo points argatte.`}
+$('winStart').addEventListener('click',()=>{if(winTimer)clearInterval(winTimer);remaining=10;winCount=0;$('winTime').textContent=10;$('winTaps').textContent=0;$('winPoints').textContent=0;$('winResult').textContent='Tap godhi!';$('winTap').disabled=false;winTimer=setInterval(()=>{remaining--;$('winTime').textContent=remaining;if(remaining<=0)endWin()},1000)});
+$('winTap').addEventListener('click',()=>{if(!winTimer)return;winCount++;$('winTaps').textContent=winCount});
+const icons=['🦁','🎮','⭐','🍀','🚀','🎧','🦁','🎮','⭐','🍀','🚀','🎧'];let first=null,lock=false,moves=0,matched=0;
+function setupMemory(){const arr=[...icons].sort(()=>Math.random()-.5);first=null;lock=false;moves=0;matched=0;$('moves').textContent=0;$('pairs').textContent='0/6';$('memoryPoints').textContent=0;$('memoryResult').textContent='Kaardii lama filadhu.';$('memoryGrid').innerHTML='';arr.forEach((v,i)=>{const b=document.createElement('button');b.className='memorycard';b.textContent='?';b.dataset.value=v;b.dataset.index=i;b.addEventListener('click',()=>flip(b));$('memoryGrid').appendChild(b)})}
+function flip(card){if(lock||card.classList.contains('done')||card===first)return;card.textContent=card.dataset.value;card.classList.add('open');if(!first){first=card;return}moves++;$('moves').textContent=moves;if(first.dataset.value===card.dataset.value){first.classList.remove('open');card.classList.remove('open');first.classList.add('done');card.classList.add('done');first=null;matched++;$('pairs').textContent=`${matched}/6`;const pts=5;addPoints(pts);$('memoryPoints').textContent=matched*5;$('memoryResult').textContent=`Pair argatte! +${pts} demo points.`;if(matched===6){state.games++;save();$('memoryResult').textContent='Baga gammaddan! Memory xumurte.'}}else{lock=true;const old=first;first=null;setTimeout(()=>{old.textContent='?';card.textContent='?';old.classList.remove('open');card.classList.remove('open');lock=false},750)}}
+$('memoryRestart').addEventListener('click',setupMemory);
+$('sendChat').addEventListener('click',()=>{const val=$('chatInput').value.trim();if(!val)return;const p=document.createElement('p');p.textContent=(state.user||'Guest')+': '+val;$('chatLog').appendChild(p);$('chatInput').value='';});
+function like(btn){btn.textContent=btn.textContent==='♥'?'💚':'♥'}
+function shareDemo(){if(navigator.share)navigator.share({title:'BADHASA NEX',text:'Play • Learn • Connect',url:location.href}).catch(()=>{});else alert('Link: '+location.href)}
+function users(){return JSON.parse(localStorage.getItem('badhasa_nex_users')||'{}')}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return String(h>>>0)}
+$('signup').addEventListener('click',()=>{const u=$('username').value.trim(),p=$('demoCode').value;if(!/^[a-zA-Z0-9_]{3,20}$/.test(u)||p.length<6){$('authMsg').textContent='Username 3-20 qubee; demo code yoo xiqqaate qubee 6 qabaachuu qaba.';return}const all=users();if(all[u]){$('authMsg').textContent='Username kun duraan jira.';return}all[u]=hash(p);localStorage.setItem('badhasa_nex_users',JSON.stringify(all));state.user=u;save();$('authMsg').textContent='Account demo uumame.';$('profileStatus').textContent='Logged in: '+u});
+$('login').addEventListener('click',()=>{const u=$('username').value.trim(),p=$('demoCode').value,all=users();if(all[u]&&all[u]===hash(p)){state.user=u;save();$('authMsg').textContent='Login milkaa’e.';$('profileStatus').textContent='Logged in: '+u}else $('authMsg').textContent='Username ykn code sirrii miti.'});
+$('logout').addEventListener('click',()=>{state.user='';save();$('profileStatus').textContent='Guest profile';$('authMsg').textContent='Logout godhame.'});
+$('lang').addEventListener('change',e=>{if(e.target.value!=='om')alert('Afaanota biroo irratti hiikkaan guutuun fuulduratti dabalama. Amma Afaan Oromoo filadhu.')});
+setupMemory();updateUI();if(state.user)$('profileStatus').textContent='Logged in: '+state.user;
+</script>
+</body></html>

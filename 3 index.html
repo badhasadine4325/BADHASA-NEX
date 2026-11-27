@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b0a">
+<title>BADHASA NEX</title>
+<style>
+:root{--bg:#080b0a;--panel:#111715;--line:#25312c;--green:#20e58a;--gold:#d8b45a;--muted:#9aa9a1;--white:#f5fff9}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px system-ui,-apple-system,Arial}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:520px;margin:auto;min-height:100vh;background:#080b0a;padding-bottom:76px}
+header{position:sticky;top:0;background:#080b0aee;backdrop-filter:blur(12px);z-index:5;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:900;letter-spacing:1px;color:var(--green);font-size:20px}.topbtn{background:var(--panel);color:white;border:1px solid var(--line);border-radius:20px;padding:8px 12px}
+.tabs{display:flex;justify-content:center;gap:22px;color:var(--muted);padding:12px}.tabs b{color:white;border-bottom:2px solid var(--green);padding-bottom:5px}
+.page{display:none;padding:12px}.page.active{display:block}
+.video{height:570px;max-height:72vh;min-height:420px;border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(160deg,#182820,#090d0b 65%,#263d30);display:flex;align-items:center;justify-content:center;text-align:center}
+.video video{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.placeholder{padding:24px;color:#dfffee}.placeholder .play{font-size:54px}
+.vinfo{position:absolute;bottom:16px;left:14px;right:78px;text-align:left;text-shadow:0 1px 4px #000}.actions{position:absolute;right:12px;bottom:24px;display:grid;gap:17px}.action{background:#101713cc;color:white;border:1px solid #ffffff22;border-radius:28px;width:48px;height:48px;font-size:20px}.action small{display:block;font-size:10px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);height:68px;background:#0d120fee;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:8}
+.nav{background:none;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center}.nav span{font-size:22px}.nav.active{color:var(--green)}
+.upload{background:var(--green);color:#04130b;font-weight:900;font-size:24px;border-radius:9px;padding:0 14px;height:36px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:10px 0}
+.btn{background:var(--green);color:#03160c;font-weight:800;border-radius:12px;padding:12px 16px;width:100%;margin-top:10px}.secondary{background:#1b2821;color:var(--white);border:1px solid var(--line)}
+input,textarea,select{width:100%;padding:12px;border-radius:11px;background:#080e0b;color:white;border:1px solid var(--line);margin:6px 0 12px}
+label{color:var(--muted);font-size:13px}.row{display:flex;gap:10px;align-items:center}.avatar{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--gold));display:grid;place-items:center;color:#07130c;font-size:30px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.tile{aspect-ratio:3/4;background:linear-gradient(145deg,#1b3a2a,#121715);display:grid;place-items:center;border-radius:7px;font-size:28px}
+.muted{color:var(--muted)}.hidden{display:none!important}.notice{font-size:12px;color:var(--muted);line-height:1.5}
+.modal{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;max-height:90vh;overflow:auto}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+</style></head>
+<body><div class="app">
+<header><div class="brand">BADHASA NEX</div><button class="topbtn" onclick="showPage('settings')">⚙ Settings</button></header>
+<div id="auth" class="page active">
+ <div class="card" style="margin-top:28px;text-align:center"><div class="brand" style="font-size:28px">BADHASA NEX</div><p class="muted">Connect • Create • Share</p>
+ <div id="signupBox"><h2>Create account</h2><label>Username</label><input id="newUser" placeholder="Username"><label>Password (demo only)</label><input id="newPass" type="password" placeholder="Create a demo password"><button class="btn" onclick="signup()">Create account</button><p class="notice">Demo account qofa. Password dhugaa ykn kan bakka biraatti fayyadamtu hin galchin.</p><p>Account qabdaa? <a href="#" onclick="toggleAuth(false)" style="color:var(--green)">Login</a></p></div>
+ <div id="loginBox" class="hidden"><h2>Welcome back</h2><label>Username</label><input id="loginUser" placeholder="Username"><label>Password</label><input id="loginPass" type="password" placeholder="Demo password"><button class="btn" onclick="login()">Login</button><p>Account hin qabduu? <a href="#" onclick="toggleAuth(true)" style="color:var(--green)">Create account</a></p></div>
+ </div></div>
+<div id="home" class="page"><div class="tabs"><b>For You</b><span>Following</span><span>Friends</span></div><div id="feed"></div></div>
+<div id="profile" class="page"><div class="card"><div class="row"><div class="avatar" id="avatar">B</div><div><h2 id="profileName">@username</h2><p class="muted" id="bioText">BADHASA NEX creator</p></div></div><div class="row" style="justify-content:space-around;text-align:center;margin:18px 0"><div><b id="postCount">0</b><div class="muted">Posts</div></div><div><b>0</b><div class="muted">Followers</div></div><div><b>0</b><div class="muted">Following</div></div></div><button class="btn secondary" onclick="editProfile()">Edit profile</button></div>
+<div class="card"><h3>My videos</h3><div id="myVideos" class="grid"><div class="tile">＋</div></div></div>
+<div class="card"><h3>Demo points</h3><b style="color:var(--green);font-size:25px" id="points">0</b><p class="notice">Points shaakalaaf qofa; maallaqa dhugaa miti, hin jijjiiramu, hin baafamu.</p></div></div>
+<div id="inbox" class="page"><div class="card"><h2>Inbox</h2><p class="muted">Ergaawwan demo. Chat waliinii server malee hin hojjetu.</p><p>💬 Ergaa haaraa yeroo booda asitti mul'ata.</p></div></div>
+<div id="settings" class="page"><div class="card"><h2>Settings</h2><label>Language</label><select id="language" onchange="alert('Language setting demo only.')"><option>Afaan Oromoo</option><option>English</option><option>አማርኛ</option></select><label>Appearance</label><select><option>Dark mode</option><option>Light mode (coming soon)</option></select><hr><button class="btn secondary" onclick="alert('Privacy options demo keessatti qofa.')">Privacy & Safety</button><button class="btn secondary" onclick="alert('Account details demo only.')">Account settings</button><button class="btn secondary" onclick="logout()">Log out</button><p class="notice">Kun prototype browser keessaa hojjetu. Account, upload fi settings guutuu server irratti hin kuusu.</p></div></div>
+<div id="upload" class="page"><div class="card"><h2>Upload video</h2><label>Video filadhu</label><input id="videoFile" type="file" accept="video/*"><label>Caption</label><textarea id="caption" rows="3" placeholder="Video kee irratti maal barreessita?"></textarea><button class="btn" onclick="publish()">Post video</button><p class="notice">Video browser kee keessatti qofa mul'ata; namoota biroof hin maxxanfamu.</p></div></div>
+<div class="bottom hidden" id="nav"><button class="nav active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button><button class="nav" data-page="inbox" onclick="showPage('inbox')"><span>✉</span>Inbox</button><button class="upload" onclick="showPage('upload')">＋</button><button class="nav" data-page="profile" onclick="showPage('profile')"><span>◉</span>Profile</button><button class="nav" data-page="settings" onclick="showPage('settings')"><span>⚙</span>Settings</button></div>
+</div>
+<div class="modal" id="editModal"><div class="modalbox"><h2>Edit profile</h2><label>Display name</label><input id="editName"><label>Bio</label><textarea id="editBio"></textarea><button class="btn" onclick="saveProfile()">Save</button><button class="btn secondary" onclick="closeModal()">Cancel</button></div></div>
+<script>
+let user=null, posts=[], points=0, profile={name:'',bio:'BADHASA NEX creator'};
+function toggleAuth(sign){document.getElementById('signupBox').classList.toggle('hidden',!sign);document.getElementById('loginBox').classList.toggle('hidden',sign)}
+function signup(){let u=document.getElementById('newUser').value.trim(),p=document.getElementById('newPass').value;if(u.length<3||p.length<4){alert('Username yoo xiqqaate 3, password demo yoo xiqqaate 4 ta’uu qaba.');return}localStorage.setItem('bn_demo_'+u,JSON.stringify({p}));localStorage.setItem('bn_user',u);enter(u)}
+function login(){let u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;let a=JSON.parse(localStorage.getItem('bn_demo_'+u)||'null');if(!a||a.p!==p){alert('Username ykn password sirrii miti.');return}localStorage.setItem('bn_user',u);enter(u)}
+function enter(u){user=u;profile=JSON.parse(localStorage.getItem('bn_profile_'+u)||'null')||{name:u,bio:'BADHASA NEX creator'};document.getElementById('auth').classList.remove('active');document.getElementById('nav').classList.remove('hidden');showPage('home');renderProfile();renderFeed()}
+function logout(){localStorage.removeItem('bn_user');user=null;document.getElementById('nav').classList.add('hidden');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('auth').classList.add('active')}
+function showPage(id){if(!user&&id!=='auth')return;document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===id))}
+function renderProfile(){document.getElementById('profileName').textContent='@'+user;document.getElementById('avatar').textContent=(profile.name||user)[0].toUpperCase();document.getElementById('bioText').textContent=profile.bio;document.getElementById('postCount').textContent=posts.filter(x=>x.owner===user).length;document.getElementById('points').textContent=points;let mine=posts.filter(x=>x.owner===user);document.getElementById('myVideos').innerHTML=mine.map(x=>'<div class="tile">▶</div>').join('')||'<div class="tile">＋</div>'}
+function editProfile(){document.getElementById('editName').value=profile.name;document.getElementById('editBio').value=profile.bio;document.getElementById('editModal').classList.add('show')}
+function closeModal(){document.getElementById('editModal').classList.remove('show')}
+function saveProfile(){profile={name:document.getElementById('editName').value||user,bio:document.getElementById('editBio').value};localStorage.setItem('bn_profile_'+user,JSON.stringify(profile));renderProfile();closeModal()}
+function publish(){let f=document.getElementById('videoFile').files[0],c=document.getElementById('caption').value;if(!f){alert('Dura video filadhu.');return}let url=URL.createObjectURL(f);posts.unshift({owner:user,caption:c,url});renderFeed();renderProfile();document.getElementById('videoFile').value='';document.getElementById('caption').value='';showPage('home')}
+function renderFeed(){let el=document.getElementById('feed');if(!posts.length){el.innerHTML='<div class="video"><div class="placeholder"><div class="play">▶</div><h2>Welcome to BADHASA NEX</h2><p>Video jalqabaa kee maxxansuuf mallattoo ＋ tuqi.</p></div></div>';return}el.innerHTML=posts.map((p,i)=>`<div class="video" style="margin-bottom:14px"><video src="${p.url}" controls playsinline></video><div class="vinfo"><b>@${p.owner}</b><p>${escapeHtml(p.caption)}</p></div><div class="actions"><button class="action" onclick="like(this)">♥<small>Like</small></button><button class="action" onclick="alert('Comment demo')">☏<small>Comment</small></button><button class="action" onclick="alert('Share demo')">↗<small>Share</small></button></div></div>`).join('')}
+function like(b){b.style.color=b.style.color?'white':'#20e58a';points++;document.getElementById('points').textContent=points}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+let saved=localStorage.getItem('bn_user');if(saved)enter(saved);
+</script></body></html>
